@@ -21,7 +21,8 @@ Python is left alone, downloads the MHCflurry weights and the public datasets,
 checks that MHCflurry really predicts, and then runs exercises 11, 15, 3 and
 16. Around 15 minutes.
 
-Linux, macOS or Codespaces:
+Linux, macOS or Codespaces (on Debian or Ubuntu you may first need
+`sudo apt install python3-venv`; the script says so if you do):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.sh | bash
@@ -36,7 +37,7 @@ iwr -useb https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_20
 Add `--full`, or `-Full` on Windows, to also run exercises 12, 13 and 14. Those
 train small models on CPU and add about an hour and a half.
 
-All you need installed beforehand is **git** and **Python 3.10 or newer**. The
+All you need installed beforehand is **git** and **Python 3.11 or newer**. The
 script says so plainly if either is missing.
 
 Already cloned the repository? Then from inside `modules/M03_immunoinformatics`:
@@ -68,7 +69,7 @@ Budget 25 to 35 minutes, most of it MHCflurry scoring thousands of peptides.
 
 ### Base environment
 
-Python 3.10 or newer for track B.
+Python 3.11 or newer for track B.
 
 ```bash
 python3 -m venv venv
