@@ -13,11 +13,18 @@ cd modules/M03_immunoinformatics
 ```
 
 ```bash
-bash setup.sh
+bash run.sh
 ```
 
-That installs the packages, downloads the MHCflurry weights and fetches the
-public datasets. Around five minutes, mostly the weights.
+That builds a virtual environment, installs the packages, downloads the
+MHCflurry weights and the public datasets, and then runs the exercises that
+need no licence. Around fifteen minutes. On Windows use `.\run.ps1` from
+PowerShell instead.
+
+Only want the setup, without running anything? `bash setup.sh` does the install
+alone, but it installs into whatever Python it finds rather than a virtual
+environment of its own, so on a system Python that is externally managed, which
+is now the default on Debian and Ubuntu, pip will refuse. Prefer `run.sh`.
 
 It does **not** install NetMHCpan, NetMHCIIpan, SignalP or DeepTMHMM. Those
 need an academic licence from DTU and a manual download. Every exercise still
@@ -270,8 +277,10 @@ residues, because the last 8 residues cannot start another full 9-mer.
 The repository already has a devcontainer, so Codespaces works. Open it, then:
 
 ```bash
-cd modules/M03_immunoinformatics && bash setup.sh
+cd modules/M03_immunoinformatics && bash run.sh
 ```
+
+Or, for the narrated walkthrough alone, once that has finished:
 
 ```bash
 python3 solutions/ex00_fhaC_demo.py

@@ -34,8 +34,23 @@ echo "[2/3] MHCflurry weights, this is the slow step"
 if "$PY" -c "from mhcflurry import Class1PresentationPredictor as P; P.load()" 2>/dev/null; then
   echo "      already present"
 else
-  "$PY" -m mhcflurry.downloads fetch models_class1_presentation
-  echo "      done"
+  # The console script, NOT "$PY -m mhcflurry.downloads". That module form
+  # exits 0 without downloading anything, so a first time install silently
+  # ended up with no weights and every class I exercise then failed at
+  # predictor load time.
+  fetch="$(dirname "$("$PY" -c 'import sys; print(sys.executable)')")/mhcflurry-downloads"
+  if [ ! -x "$fetch" ]; then
+    echo "      mhcflurry-downloads is missing; is mhcflurry installed?" >&2
+    exit 1
+  fi
+  "$fetch" fetch models_class1_presentation
+  if "$PY" -c "from mhcflurry import Class1PresentationPredictor as P; P.load()" >/dev/null 2>&1; then
+    echo "      done"
+  else
+    echo "      the weights still will not load. Try by hand:" >&2
+    echo "      $fetch fetch models_class1_presentation" >&2
+    exit 1
+  fi
 fi
 
 echo

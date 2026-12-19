@@ -4,7 +4,8 @@ Three paths. Pick the one that matches what you have.
 
 - **Path 0, one command.** Nothing to read first. Works on Linux, macOS,
   Codespaces and Windows. Start here.
-- **Path 1, Colab.** Nothing to install at all. Covers exercises 11 to 14,
+- **Path 1, Colab.** The fallback, for a machine that fights back. Nothing to
+  install at all. Covers exercises 11 to 14,
   which is slides 18, 19, 22, 23 and 24.
 - **Path 2, local install on Linux.** Adds the licensed tools, so you also get
   NetMHCpan, NetMHCIIpan, SignalP 6.0, DeepTMHMM, MixMHCpred and PRIME running
