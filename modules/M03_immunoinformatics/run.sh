@@ -114,7 +114,15 @@ say "MHCflurry weights, about 200 MB"
 if "$VPY" -c "from mhcflurry import Class1PresentationPredictor as P; P.load()" >/dev/null 2>&1; then
   echo "    already present"
 else
-  "$VPY" -m mhcflurry.downloads fetch models_class1_presentation
+  # The console script, not "python -m mhcflurry.downloads": that form exits 0
+  # without downloading anything, and the failure only surfaces later as a
+  # missing file when the predictor loads.
+  fetch="$(dirname "$VPY")/mhcflurry-downloads"
+  [ -x "$fetch" ] || fetch="$fetch.exe"
+  [ -x "$fetch" ] || die "mhcflurry-downloads is missing from the virtual environment"
+  "$fetch" fetch models_class1_presentation
+  "$VPY" -c "from mhcflurry import Class1PresentationPredictor as P; P.load()" >/dev/null 2>&1 \
+    || die "the weights still will not load; try '$fetch fetch models_class1_presentation' by hand"
 fi
 ok
 

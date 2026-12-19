@@ -80,7 +80,20 @@ except Exception:
 if (($have -join "").Trim() -eq "yes") {
     Write-Host "    already present"
 } else {
-    & $vpy -m mhcflurry.downloads fetch models_class1_presentation
+    # The console script, not "python -m mhcflurry.downloads": that form exits 0
+    # without downloading anything, and the failure only surfaces later as a
+    # missing file when the predictor loads.
+    $fetch = Join-Path (Split-Path -Parent $vpy) "mhcflurry-downloads.exe"
+    if (-not (Test-Path $fetch)) { Die "mhcflurry-downloads is missing from the virtual environment" }
+    & $fetch fetch models_class1_presentation
+    $again = & $vpy -c "
+try:
+    from mhcflurry import Class1PresentationPredictor as P
+    P.load(); print('yes')
+except Exception:
+    print('no')
+"
+    if (($again -join "").Trim() -ne "yes") { Die "the weights still will not load; try '$fetch fetch models_class1_presentation' by hand" }
 }
 Ok
 
