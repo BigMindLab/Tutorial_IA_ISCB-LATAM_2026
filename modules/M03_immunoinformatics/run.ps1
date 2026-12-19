@@ -45,13 +45,14 @@ Set-Location $module
 
 Say "Python"
 $py = $null
+# 3.11 is the floor, not 3.10: torch no longer publishes a cp310 wheel.
 foreach ($cand in @("python", "python3", "py")) {
     $exe = (Get-Command $cand -ErrorAction SilentlyContinue)
     if (-not $exe) { continue }
-    & $cand -c "import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)" 2>$null
+    & $cand -c "import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)" 2>$null
     if ($LASTEXITCODE -eq 0) { $py = $cand; break }
 }
-if (-not $py) { Die "need Python 3.10 or newer on PATH, get it from python.org" }
+if (-not $py) { Die "need Python 3.11 or newer on PATH, get it from python.org" }
 Write-Host "    $(& $py --version)"
 Ok
 

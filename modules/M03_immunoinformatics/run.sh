@@ -47,25 +47,65 @@ fi
 cd "$MODULE"
 
 say "Python"
+# Debian and Ubuntu ship python3 without ensurepip, in a separate
+# python3-venv package, so "python3 -m venv" fails with a message about
+# apt. Require ensurepip here rather than finding out three steps later.
 PY=""
-for cand in python3.12 python3.11 python3 python; do
-  if command -v "$cand" >/dev/null 2>&1; then
-    if "$cand" -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)'; then
-      PY="$cand"; break
-    fi
+NEEDS_VENV_PKG=""
+# 3.11 is the floor, not 3.10: torch no longer publishes a cp310 wheel.
+for cand in python3.12 python3.11 python3.13 python3.14 python3 python; do
+  command -v "$cand" >/dev/null 2>&1 || continue
+  "$cand" -c 'import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)' 2>/dev/null || continue
+  if "$cand" -c 'import ensurepip' >/dev/null 2>&1; then
+    PY="$cand"; break
   fi
+  # right version, but it cannot build a virtual environment
+  NEEDS_VENV_PKG="$("$cand" -c 'import sys; print("python%d.%d-venv" % sys.version_info[:2])' 2>/dev/null)"
 done
-[ -n "$PY" ] || die "need Python 3.10 or newer on PATH"
+
+if [ -z "$PY" ] && [ -n "$NEEDS_VENV_PKG" ]; then
+  printf '\033[31m\n' >&2
+  echo "  Python is here, but it cannot create a virtual environment:" >&2
+  echo "  ensurepip is missing, which on Debian and Ubuntu lives in its own" >&2
+  echo "  package. Install it and run this again:" >&2
+  echo "" >&2
+  echo "      sudo apt update && sudo apt install -y $NEEDS_VENV_PKG" >&2
+  echo "" >&2
+  echo "  On Fedora or RHEL the package is python3-pip instead." >&2
+  printf '\033[0m' >&2
+  exit 1
+fi
+[ -n "$PY" ] || die "need Python 3.11 or newer on PATH"
 echo "    $("$PY" --version)"
 ok
 
 say "Virtual environment"
-[ -x venv/bin/python ] || "$PY" -m venv venv
-VPY="$MODULE/venv/bin/python"
+# bin/ on Linux and macOS, Scripts/ when bash drives a Windows Python, which is
+# what happens in Git Bash. Checking both means this script also works there.
+venv_python() {
+  for p in "$MODULE/venv/bin/python" "$MODULE/venv/Scripts/python.exe"; do
+    [ -x "$p" ] && { printf '%s' "$p"; return 0; }
+  done
+  return 1
+}
+VPY="$(venv_python || true)"
+if [ -z "$VPY" ]; then
+  "$PY" -m venv venv
+  VPY="$(venv_python)" || die "the virtual environment has no python in it"
+fi
+echo "    $VPY"
 ok
 
 say "Packages, a few minutes"
 "$VPY" -m pip install --quiet --upgrade pip
+case "$VPY" in
+  *Scripts/python.exe)
+    # bash driving a Windows Python, so Git Bash. There the default wheel is
+    # the CUDA build, 2.5 GB for a module that never touches a GPU.
+    echo "    Windows Python, taking torch from the CPU index"
+    "$VPY" -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+    ;;
+esac
 "$VPY" -m pip install --quiet -r requirements.txt
 ok
 
