@@ -28,6 +28,9 @@ import common as c
 
 
 def main(fasta, organism="other"):
+    c.require_tool("signalp6", "PATH", "SignalP 6.0",
+                   "https://services.healthtech.dtu.dk/services/SignalP-6.0/",
+                   "signalp6_fhaC_prediction_results.txt")
     out_dir = os.path.join(c.RESULTS, "signalp6")
     os.makedirs(out_dir, exist_ok=True)
     subprocess.run(["signalp6", "--fastafile", fasta, "--organism", organism,

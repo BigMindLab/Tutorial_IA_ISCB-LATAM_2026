@@ -53,6 +53,9 @@ def parse(stdout, allele, start_of):
 
 
 def main(fasta):
+    c.require_tool(BIN, "NETMHCPAN_BIN", "NetMHCpan 4.1",
+                   "https://services.healthtech.dtu.dk/services/NetMHCpan-4.1/",
+                   "netmhcpan_class_I.csv")
     seq = list(c.read_fasta(fasta).values())[0]
     peps = c.tile_many(seq, c.CLASS_I_LENGTHS)
     pep_file = os.path.join(c.RESULTS, "peptides_class_I.txt")

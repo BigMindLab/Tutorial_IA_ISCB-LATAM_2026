@@ -1,6 +1,8 @@
 """Shared helpers for the MHC prediction exercises (ASCII only, US English)."""
 import csv
 import os
+import shutil
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Results live at the repository root, one level above scripts/, so that every
@@ -24,6 +26,52 @@ THRESHOLDS = {
     "I":  {"SB": 0.5, "WB": 2.0},
     "II": {"SB": 2.0, "WB": 10.0},
 }
+
+
+def require_tool(binary, env_var, tool, licence, precomputed=None):
+    """Stop with a readable message when a licensed binary is not installed.
+
+    Without this, the exercise dies inside subprocess with a bare
+    FileNotFoundError and no hint about which tool is missing or how to point
+    the wrapper at it, which is the first thing that confuses a participant.
+    """
+    found = shutil.which(binary) or (os.path.isfile(binary) and os.access(binary, os.X_OK))
+    if found:
+        return binary
+
+    name = os.path.basename(binary.rstrip("/\\")) or binary
+    if env_var == "PATH":
+        how = "put %s on your PATH" % name
+    else:
+        how = "%s=/path/to/%s" % (env_var, name)
+
+    lines = [
+        "",
+        "  %s is not installed, or this script cannot find it." % tool,
+        "",
+        "  looked for  : %s" % binary,
+        "  point at it : %s" % how,
+        "  licence     : %s" % licence,
+        "",
+        "  %s needs an academic licence and a manual download, so it is not" % tool,
+        "  installed by run.sh, run.ps1 or setup.sh.",
+    ]
+    if precomputed:
+        lines += [
+            "",
+            "  A verified run of %s on fhaC already ships in the repository:" % tool,
+            "      data/precomputed/%s" % precomputed,
+            "  so the exercises that read it work without the binary.",
+        ]
+    lines += [
+        "",
+        "  Nothing to install? Run these instead, they need no licence:",
+        "      python solutions/ex15_netmhcpan_iedb.py   NetMHCpan through IEDB",
+        "      python solutions/ex3_mhcflurry.py data/fhaC.fasta",
+        "",
+    ]
+    sys.stderr.write("\n".join(lines) + "\n")
+    raise SystemExit(2)
 
 
 def read_fasta(path):
