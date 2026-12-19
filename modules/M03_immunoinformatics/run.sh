@@ -98,11 +98,12 @@ ok
 
 say "Packages, a few minutes"
 "$VPY" -m pip install --quiet --upgrade pip
-case "$VPY" in
-  *Scripts/python.exe)
-    # bash driving a Windows Python, so Git Bash. There the default wheel is
-    # the CUDA build, 2.5 GB for a module that never touches a GPU.
-    echo "    Windows Python, taking torch from the CPU index"
+# On Windows and on Linux the default torch wheel drags in the CUDA stack,
+# about 2.5 GB for a module that never touches a GPU. macOS already ships a
+# CPU only wheel, so leave that one alone.
+case "$VPY$(uname -s 2>/dev/null)" in
+  *Scripts/python.exe*|*Linux*)
+    echo "    taking torch from the CPU index, the CUDA build is not needed here"
     "$VPY" -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
     ;;
 esac
