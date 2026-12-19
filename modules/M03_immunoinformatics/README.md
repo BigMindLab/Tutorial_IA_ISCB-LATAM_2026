@@ -59,13 +59,11 @@ Every arrow narrows the list and no arrow proves a T cell response.
 
 ## Start here
 
-**Nothing to install.** One click, runs in Google Colab:
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/notebooks/immunoinformatics_colab.ipynb)
-
-**On your own machine, one command.** It clones the repository, builds its own
-virtual environment, downloads the weights and the public datasets, and runs
-the exercises that need no licence. Around 15 minutes.
+**One command on your own machine.** This is the path to use. It clones the
+repository, builds its own virtual environment so the system Python is left
+alone, downloads the MHCflurry weights and the public datasets, and runs every
+exercise that needs no licence. Around 15 minutes. You need git and Python 3.11
+or newer, and nothing else.
 
 Linux, macOS or Codespaces:
 
@@ -82,19 +80,29 @@ iwr -useb https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_20
 Add `--full` (or `-Full` on Windows) to also run exercises 12, 13 and 14, which
 train small models on CPU and take about an hour and a half more.
 
+On Debian and Ubuntu, install `python3-venv` first; the script stops with the
+exact command for your version if you need it.
+
 Already cloned the repository? Then `bash run.sh` or `.\run.ps1` from inside
 `modules/M03_immunoinformatics` does the same thing without cloning again.
+
+**Nothing to install at all?** There is a Colab notebook, one click, no account
+beyond a Google login. Keep it as the fallback for a machine that fights back
+on the day, or for anyone without Python.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/notebooks/immunoinformatics_colab.ipynb)
 
 [RUNBOOK.md](RUNBOOK.md) gives the input, the command, the output and the
 meaning for every single step, including the licensed tools. Read that one
 during the session.
 
-**The results page**, with the figures and real output excerpts, is
-`report/index.html`. GitHub shows the HTML source rather than the page, so to
-actually read it either clone the repository and open the file in a browser, or
-use this link, which renders it straight from GitHub:
+**The results page**, with the figures and real output excerpts, is published
+at:
 
-[Open the results page](https://htmlpreview.github.io/?https://github.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/report/index.html)
+[bigmindlab.github.io/Tutorial_IA_ISCB-LATAM_2026/modules/M03_immunoinformatics/report/](https://bigmindlab.github.io/Tutorial_IA_ISCB-LATAM_2026/modules/M03_immunoinformatics/report/)
+
+The source of that page is `report/index.html`. GitHub shows HTML as source
+rather than rendering it, so read it at the link above, not in the file view.
 
 ---
 
