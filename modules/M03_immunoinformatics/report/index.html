@@ -189,13 +189,26 @@
 <section>
   <p class="slide-tag">Before anything</p>
   <h2>How to run all of this</h2>
-  <p class="lead">Three commands. Works on Linux, on macOS and in a GitHub Codespace opened from
-  the tutorial repository.</p>
+  <p class="lead">One command on Linux or macOS. It clones the repository, builds its own virtual
+  environment so the system Python is left alone, downloads the MHCflurry weights and the public
+  datasets, and runs every exercise that needs no licence. Around 15 minutes.</p>
+
+  <div class="term">
+    <div class="cmd">curl -fsSL https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.sh | bash</div>
+<pre><span class="note">add --full to also run exercises 12, 13 and 14, which train on CPU and add about 90 minutes</span></pre>
+  </div>
+
+  <p>On Debian and Ubuntu, install <code>python3-venv</code> first, because the system Python ships
+  without <code>ensurepip</code> and cannot build a virtual environment without it. The script stops
+  with the exact command for your version if you need it. Python 3.11 or newer, since torch no
+  longer publishes a cp310 wheel. On Windows the same thing is <code>run.ps1</code>, run from
+  PowerShell.</p>
+
+  <p>Already cloned the repository and only want the narrated walkthrough of FhaC, with nothing
+  trained anywhere?</p>
 
   <div class="term">
     <div class="cmd">cd modules/M03_immunoinformatics</div>
-<pre><span class="note">installs packages, fetches the MHCflurry weights and the public datasets</span></pre>
-    <div class="cmd">bash setup.sh</div>
 <pre><span class="note">runs the whole workflow on fhaC, trains nothing, a few minutes</span></pre>
     <div class="cmd">python3 solutions/ex00_fhaC_demo.py</div>
 <pre>results/topology_reference.csv   per residue reference for fhaC
@@ -203,6 +216,10 @@ results/ex14_shortlist.csv       <span class="hl">the ranked candidate list</spa
 results/ex14_full_table.csv      every peptide and allele pair
 results/ex14_prioritization.png  the funnel and the ranking</pre>
   </div>
+
+  <p>There is also a Colab notebook, <code>notebooks/immunoinformatics_colab.ipynb</code>, which
+  needs nothing installed at all. Keep it as the fallback for anyone whose machine fights back on
+  the day; everything below was produced by the commands above.</p>
 
   <p>The licensed tools are the exception. NetMHCpan, NetMHCIIpan, SignalP 6.0 and DeepTMHMM need
   an academic licence from DTU and a manual install, so they cannot run in a Codespace. Their
