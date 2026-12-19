@@ -1,9 +1,11 @@
 # QUICKSTART, module M03.1
 
-Two paths. Pick the one that matches what you have.
+Three paths. Pick the one that matches what you have.
 
-- **Path 1, Colab.** Nothing to install. Covers exercises 11 to 14, which is
-  slides 18, 19, 22, 23 and 24. Start here if you are short on time.
+- **Path 0, one command.** Nothing to read first. Works on Linux, macOS,
+  Codespaces and Windows. Start here.
+- **Path 1, Colab.** Nothing to install at all. Covers exercises 11 to 14,
+  which is slides 18, 19, 22, 23 and 24.
 - **Path 2, local install on Linux.** Adds the licensed tools, so you also get
   NetMHCpan, NetMHCIIpan, SignalP 6.0, DeepTMHMM, MixMHCpred and PRIME running
   on your own machine.
@@ -12,10 +14,52 @@ Everything uses **fhaC**, which ships in `data/fhaC.fasta`.
 
 ---
 
+## Path 0, one command
+
+It clones the repository, builds its own virtual environment so your system
+Python is left alone, downloads the MHCflurry weights and the public datasets,
+checks that MHCflurry really predicts, and then runs exercises 11, 15, 3 and
+16. Around 15 minutes.
+
+Linux, macOS or Codespaces (on Debian or Ubuntu you may first need
+`sudo apt install python3-venv`; the script says so if you do):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.sh | bash
+```
+
+Windows, in PowerShell:
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.ps1 | iex
+```
+
+Add `--full`, or `-Full` on Windows, to also run exercises 12, 13 and 14. Those
+train small models on CPU and add about an hour and a half.
+
+All you need installed beforehand is **git** and **Python 3.11 or newer**. The
+script says so plainly if either is missing.
+
+Already cloned the repository? Then from inside `modules/M03_immunoinformatics`:
+
+```bash
+bash run.sh
+```
+
+```powershell
+.\run.ps1
+```
+
+---
+
 ## Path 1, Colab
 
-Open `notebooks/immunoinformatics_colab.ipynb` in Google Colab and run the
-cells top to bottom. CPU is enough. No GPU is needed anywhere in this module.
+One click, nothing installed anywhere:
+
+https://colab.research.google.com/github/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/notebooks/immunoinformatics_colab.ipynb
+
+Run the cells top to bottom. CPU is enough. No GPU is needed anywhere in this
+module, and no GitHub token either: the repository is public.
 
 Budget 25 to 35 minutes, most of it MHCflurry scoring thousands of peptides.
 
@@ -25,7 +69,7 @@ Budget 25 to 35 minutes, most of it MHCflurry scoring thousands of peptides.
 
 ### Base environment
 
-Python 3.10 or newer for track B.
+Python 3.11 or newer for track B.
 
 ```bash
 python3 -m venv venv

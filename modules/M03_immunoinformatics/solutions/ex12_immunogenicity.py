@@ -22,7 +22,7 @@ Usage
     python ../utils/download_data.py
     python ex12_immunogenicity.py
 
-Outputs land in ../data/precomputed and ../results.
+Outputs land in ../results.
 """
 from __future__ import annotations
 
@@ -186,8 +186,6 @@ def presentation_scores(train, test, log):
 # ==========================================================================
 def main() -> int:
     RESULTS.mkdir(parents=True, exist_ok=True)
-    precomputed = DATA / "precomputed"
-    precomputed.mkdir(parents=True, exist_ok=True)
     buffer: list[str] = []
 
     def log(*a):
@@ -399,9 +397,15 @@ def main() -> int:
     cand = cand.sort_values("immunogenicity_score", ascending=False).reset_index(drop=True)
     cand.to_csv(RESULTS / "ex12_fhaC_immunogenicity.csv", index=False)
 
-    torch.save(model.state_dict(), precomputed / "ex12_immunogenicity_cnn.pt")
-    log("      model saved to data/precomputed/ex12_immunogenicity_cnn.pt")
-    log("      (exercise 14 loads it instead of retraining)")
+    # Written to results/, NOT to data/precomputed/, which is version
+    # controlled. Training is not bit reproducible across torch builds, so
+    # saving on top of the committed reference left the repository dirty and
+    # silently changed the numbers exercise 14 reports.
+    torch.save(model.state_dict(), RESULTS / "ex12_immunogenicity_cnn.pt")
+    log("      model saved to results/ex12_immunogenicity_cnn.pt")
+    log("      (exercise 14 picks it up from there instead of retraining;")
+    log("       without it, exercise 14 falls back to the reference weights")
+    log("       in data/precomputed, so it runs on a fresh clone too)")
 
     log("\n      Top 10 fhaC peptides for %s by predicted immunogenicity:" % FOCUS_HLA)
     log(cand.head(10).to_string(index=False))

@@ -33,6 +33,9 @@ def mix_name(allele):
 
 
 def main(fasta):
+    c.require_tool(BIN, "MIXMHCPRED", "MixMHCpred 2.2",
+                   "https://github.com/GfellerLab/MixMHCpred (clone the v2.2 tag)",
+                   "mixmhcpred_class_I.csv")
     seq = list(c.read_fasta(fasta).values())[0]
     peps = c.tile_many(seq, c.CLASS_I_LENGTHS)
     pep_file = os.path.join(c.RESULTS, "peptides_class_I.txt")   # no special chars in names

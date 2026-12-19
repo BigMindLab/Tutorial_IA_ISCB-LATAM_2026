@@ -18,6 +18,7 @@ used by the structural module.
 | `solutions/ex12_immunogenicity.py` | Complementary: inside DeepImmuno and PRIME |
 | `solutions/ex13_nettcr.py` | Complementary: inside NetTCR, and where it breaks |
 | `notebooks/immunoinformatics_colab.ipynb` | All of the above in Colab, nothing to install |
+| `run.sh` / `run.ps1` | One command: clone, install, run. Linux and macOS, or Windows |
 
 ## Learning goals
 
@@ -58,20 +59,42 @@ Every arrow narrows the list and no arrow proves a T cell response.
 
 ## Start here
 
-```bash
-cd modules/M03_immunoinformatics && bash setup.sh
-```
+**Nothing to install.** One click, runs in Google Colab:
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/notebooks/immunoinformatics_colab.ipynb)
+
+**On your own machine, one command.** It clones the repository, builds its own
+virtual environment, downloads the weights and the public datasets, and runs
+the exercises that need no licence. Around 15 minutes.
+
+Linux, macOS or Codespaces:
 
 ```bash
-python3 solutions/ex00_fhaC_demo.py
+curl -fsSL https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.sh | bash
 ```
+
+Windows, in PowerShell:
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/main/modules/M03_immunoinformatics/run.ps1 | iex
+```
+
+Add `--full` (or `-Full` on Windows) to also run exercises 12, 13 and 14, which
+train small models on CPU and take about an hour and a half more.
+
+Already cloned the repository? Then `bash run.sh` or `.\run.ps1` from inside
+`modules/M03_immunoinformatics` does the same thing without cloning again.
 
 [RUNBOOK.md](RUNBOOK.md) gives the input, the command, the output and the
 meaning for every single step, including the licensed tools. Read that one
 during the session.
 
-[report/index.html](report/index.html) is the results page, with the figures
-and real output excerpts. Open it in a browser or publish it with GitHub Pages.
+**The results page**, with the figures and real output excerpts, is
+`report/index.html`. GitHub shows the HTML source rather than the page, so to
+actually read it either clone the repository and open the file in a browser, or
+use this link, which renders it straight from GitHub:
+
+[Open the results page](https://htmlpreview.github.io/?https://github.com/BigMindLab/Tutorial_IA_ISCB-LATAM_2026/blob/main/modules/M03_immunoinformatics/report/index.html)
 
 ---
 

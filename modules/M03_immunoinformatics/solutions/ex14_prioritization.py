@@ -267,10 +267,25 @@ def main() -> int:
 
     # ---------------------------------------------------------------- 14.3
     log("\n[14.3] [fhaC] Immunogenicity (pretrained weights) and TCR evidence")
-    model_path = DATA / "precomputed" / "ex12_immunogenicity_cnn.pt"
-    if not model_path.exists():
-        log("      [ERROR] missing %s" % model_path.name)
-        log("      run first: python ex12_immunogenicity.py")
+    # Your own run of exercise 12 first, the committed reference second, so a
+    # fresh clone works without training anything and nobody has to wonder why
+    # their immunogenicity numbers moved.
+    own = RESULTS / "ex12_immunogenicity_cnn.pt"
+    reference = DATA / "precomputed" / "ex12_immunogenicity_cnn.pt"
+    if own.exists():
+        model_path = own
+        log("      weights: results/ex12_immunogenicity_cnn.pt, from your own")
+        log("               run of exercise 12")
+    elif reference.exists():
+        model_path = reference
+        log("      weights: data/precomputed/ex12_immunogenicity_cnn.pt, the")
+        log("               reference that ships with the repository")
+        log("               (run exercise 12 to train your own)")
+    else:
+        log("      [ERROR] no weights found, in either")
+        log("        results/ex12_immunogenicity_cnn.pt")
+        log("        data/precomputed/ex12_immunogenicity_cnn.pt")
+        log("      run first: python solutions/ex12_immunogenicity.py")
         return 1
 
     model = DeepImmunoCNN()
